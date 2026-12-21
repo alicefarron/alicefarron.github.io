@@ -1,0 +1,77 @@
+---
+number: 3
+title: "Claude Fable 5.2, open Mistral 5 and multiplayer agents"
+date: 2026-12-21
+lede: "Anthropic ships Claude Fable 5.2, Mistral releases open-weight Mistral 5 models, Cursor agents become multiplayer and MCP gets a fixed release calendar."
+topics:
+  - Models
+  - Tooling
+  - Agents
+  - Papers
+quote:
+  text: "Claude Fable 5.2 says it doesn't know things instead of hallucinating."
+  author: "Adhyyan Sekhsaria"
+  role: "Member of Technical Staff"
+---
+
+This issue covers eight weeks, so it is longer on models than usual. Anthropic, Mistral, DeepSeek and OpenAI all shipped models or updates you can call from an API today. Editors kept moving agents into shared and sandboxed spaces, and MCP now has a predictable release calendar. [ALINA: your take, optional]
+
+<Section title="Models" color="sky">
+
+<Item headline="Anthropic releases Claude Fable 5.2 and Claude Mythos 5.2" source={{ name: "Anthropic", url: "https://www.anthropic.com/claude-fable-and-mythos-5-2" }}>
+Both cost $8 per million input tokens and $40 per million output tokens, generate up to 30% faster than the 5.1 models, and Fable 5.2 scores 69.9% on FrontierSWE v2 against 56.3% for Fable 5.1, while Mythos stays limited to vetted organizations.
+</Item>
+
+<Item headline="Mistral 5 Nano and Flash ship as open weights" source={{ name: "Mistral AI", url: "https://mistral.ai/news/mistral-5/" }}>
+Nano has 95B parameters with 7B active and Flash 422B with 24B active, the weights are on Hugging Face under a modified MIT license, and Flash costs $0.21 input and $0.60 output per million tokens.
+</Item>
+
+<Item headline="DeepSeek V4.1 Flash update adds parallel tool calls" source={{ name: "DeepSeek API change log", url: "https://api-docs.deepseek.com/updates" }}>
+V4.1-Flash-1214 replaces the 1017 version behind the same deepseek-flash model name and price, uses parallel tool calls to cut time spent waiting on tools, and improves computer use on long multi-step tasks.
+</Item>
+
+<Item headline="GPT-Live-1.2 brings live video to the OpenAI API" source={{ name: "OpenAI", url: "https://openai.com/index/introducing-gpt-live-1-2/" }}>
+Developers can now use GPT-Live-1.2 in the API with full-duplex video, so a voice agent can listen, speak and see at the same time, and the API gets 10 new voices in languages including Turkish, Mandarin, Spanish and Korean.
+</Item>
+
+</Section>
+
+<Section title="Tooling" color="yellow">
+
+<Item headline="Cursor Cloud Agents become multiplayer" source={{ name: "Cursor changelog", url: "https://cursor.com/changelog/multiplayer-slack" }}>
+Teammates can steer a running Cloud Agent, the agent runs as whoever is steering it, and multiplayer agents no longer load personal secrets, files or skills.
+</Item>
+
+<Item headline="GitHub Copilot Evals is in public preview" source={{ name: "GitHub changelog", url: "https://github.blog/changelog/2026-11-17-github-copilot-evals-is-now-in-public-preview" }}>
+You can create evals for the skills, agents and MCP tools in your Copilot setup and use the results to decide what to improve, on Copilot Individual, Business and Enterprise plans.
+</Item>
+
+<Item headline="VS Code 1.148 adds dev containers and sandbox profiles for agents" source={{ name: "VS Code release notes", url: "https://code.visualstudio.com/updates/v1_148" }}>
+Agent sessions can run in an isolated Ubuntu container without a container config file, named sandbox rule sets can be assigned per remote agent host, and Agent Host chat responses start about 30% faster.
+</Item>
+
+</Section>
+
+<Section title="Agents" color="pink">
+
+<Item headline="MCP moves to a six-month specification release cycle" source={{ name: "Model Context Protocol blog", url: "https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/" }}>
+Spec releases will generally land on the last Tuesday of March and September, the next one is targeted as version 2027-03-30, and existing clients and servers need no changes.
+</Item>
+
+<Item headline="LangChain's six patterns for persistent agents" source={{ name: "LangChain blog", url: "https://www.langchain.com/blog/patterns-for-building-persistent-agents" }}>
+The post covers watch mode, goals kept in user memory, skills for recurring work, a heartbeat that wakes the agent to pull in context, dreaming to consolidate long-term memory, and handing work to async subagents.
+</Item>
+
+</Section>
+
+<Section title="Papers" color="lime">
+
+<Item headline="A survey of how agent permission control gets measured" source={{ name: "arXiv", url: "https://arxiv.org/abs/2612.08592" }}>
+Across 18 works, none measures least privilege completely, and run-level tests on repeated runs can inflate the Type I error rate to as much as four times the nominal level, so the authors give ten recommendations for evaluation design.
+</Item>
+
+</Section>
+
+<TriedIt>
+[ALINA: tried it this week]
+</TriedIt>
